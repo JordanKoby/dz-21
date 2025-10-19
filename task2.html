@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <style>
+      body {
+        font-size: 24px;
+      }
+    </style>
+  </head>
+  <body>
+    <script>
+      if (confirm("Почати тестування?")) {
+        class Person {
+          constructor(name, age, address) {
+            this.name = name;
+            this.age = age;
+            this.address = address;
+          }
+          toString() {
+            return `Ім'я: ${this.name}<br> Вік: ${this.age}<br> Адреса: ${this.address}<br>`;
+          }
+          getBirthYear(currentYear = new Date().getFullYear()) {
+            return currentYear - this.age;
+          }
+        }
+        class Worker extends Person {
+          constructor(name, age, address, position, salary, taxRate) {
+            super(name, age, address);
+            this.position = position;
+            this.salary = salary;
+            this.taxRate = taxRate;
+          }
+          getAnnualNetIncome() {
+            const dirtyIncome = this.salary * 12;
+            const tax = dirtyIncome * (this.taxRate / 100);
+            return dirtyIncome - tax;
+          }
+          getAnnualTaxAmount() {
+            return this.salary * 12 * (this.taxRate / 100);
+          }
+          toString() {
+            return `${super.toString()} Посада: ${
+              this.position
+            },<br> Зарплата: ${this.salary} грн/міс,<br> Податок: ${
+              this.taxRate
+            }% <hr>`;
+          }
+        }
+        const worker = new Worker(
+          "Іван",
+          37,
+          "м. Ужгород",
+          "Комірник",
+          12000,
+          18
+        );
+        document.write(`${worker.toString()}<br>`);
+        document.write(`Рік народження: ${worker.getBirthYear()} <br>`);
+        document.write(
+          `Виплачено за рік: ${worker.getAnnualNetIncome()} грн <br>`
+        );
+        document.write(
+          `Податків сплачено: ${worker.getAnnualTaxAmount()} грн <br>`
+        );
+      }
+    </script>
+  </body>
+</html>

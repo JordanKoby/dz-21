@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="uk">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Document</title>
+    <style>
+      input {
+        display: flex;
+        justify-content: start;
+      }
+      body {
+        font-size: 24px;
+      }
+      button {
+        font-size: 24px;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Задача 4. Користувач задає місяць навчання учня (перевіряти чи є числом, чи від 1 до 12, чи не канікули) та оцінку (перевіряти чи є числом, чи від 1 до 100). Вивести чи зможе він виправити оцінку (якщо оцінка погана і це не останній місяць у семестрі) . Обробку усіх помилок зробити з використанням відповідних класів. -->
+    <h2>Перевірка можливості виправити оцінку</h2>
+    <label>Місяць (1–12): <input type="text" id="monthInput" /></label><br />
+    <label>Оцінка (1–100): <input type="text" id="gradeInput" /></label><br />
+    <button id="checkButton">Перевірити</button>
+    <div id="result"></div>
+    <script>
+      if (confirm("Почати тестування?")) {
+        class InvalidMonthError extends Error {
+          constructor(message) {
+            super(message);
+            this.name = "InvalidMonthError";
+          }
+        }
+        class HolidayMonthError extends Error {
+          constructor(message) {
+            super(message);
+            this.name = "HolidayMonthError";
+          }
+        }
+        class InvalidGradeError extends Error {
+          constructor(message) {
+            super(message);
+            this.name = "InvalidGradeError";
+          }
+        }
+        function validateMonth(month) {
+          if (isNaN(month))
+            throw new InvalidMonthError("Місяць має бути числом.");
+          month = parseInt(month);
+          if (month < 1 || month > 12)
+            throw new InvalidMonthError("Місяць має бути від 1 до 12.");
+          if ([6, 7, 8].includes(month))
+            throw new HolidayMonthError("Це місяць канікул.");
+          return month;
+        }
+        function validateGrade(grade) {
+          if (isNaN(grade))
+            throw new InvalidGradeError("Оцінка має бути числом.");
+          grade = parseInt(grade);
+          if (grade < 1 || grade > 100)
+            throw new InvalidGradeError("Оцінка має бути від 1 до 100.");
+          return grade;
+        }
+        function checkGrade() {
+          const monthInput = document.getElementById("monthInput");
+          const gradeInput = document.getElementById("gradeInput");
+          const resultDiv = document.getElementById("result");
+          resultDiv.innerText = "";
+          const errors = [];
+          let month, grade;
+          try {
+            month = validateMonth(monthInput.value);
+          } catch (error) {
+            if (error instanceof Error) {
+              errors.push(error.message);
+            }
+          }
+          try {
+            grade = validateGrade(gradeInput.value);
+          } catch (error) {
+            if (error instanceof Error) {
+              errors.push(error.message);
+            }
+          }
+          if (errors.length > 0) {
+            resultDiv.innerHTML = `${errors.join("<br>")}`;
+          } else {
+            const isBadGrade = grade < 60;
+            const lastMonths = [12, 5];
+            if (isBadGrade && !lastMonths.includes(month)) {
+              resultDiv.innerText = "Учень може виправити оцінку.";
+            } else {
+              resultDiv.innerText = "Учень не може виправити оцінку.";
+            }
+          }
+          monthInput.value = "";
+          gradeInput.value = "";
+        }
+        document
+          .getElementById("checkButton")
+          .addEventListener("click", checkGrade);
+        document.getElementById("monthInput").addEventListener("input", () => {
+          document.getElementById("result").innerText = "";
+        });
+
+        document.getElementById("gradeInput").addEventListener("input", () => {
+          document.getElementById("result").innerText = "";
+        });
+      }
+    </script>
+  </body>
+</html>

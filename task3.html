@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <style>
+      body {
+        font-size: 24px;
+      }
+      p {
+        margin: 0;
+      }
+      .red {
+        color: red;
+      }
+    </style>
+  </head>
+  <body>
+    <p>
+      Задача 1). Виводити на екран скільки хвилин користувач вже на сайті <br />
+    </p>
+    <p class="red" id="resultTask1"></p>
+    <p>
+      Задача 2). Вводимо час початку процедури (процедура триває 30хв).
+      Визначити, чи процедура ще триває.
+    </p>
+    <label>час початку процедури --:--</label>
+    <input type="text" id="times" />
+    <button onclick="handleCheck()">Перевірити</button>
+
+    <p class="red" id="resultTask2"></p>
+    <p>
+      Задача 3). Визначити скільки залишилось до кінця робочого дня (до 17.00)
+    </p>
+    <p class="red" id="resultTask3"></p>
+    <p>
+      Задача 4). Створити функцію, яка дозволяє визначити, чи знаходиться
+      вказана дата і час у межах поточного тижня (від понеділка 0 год, 0хв, до
+      неділі 23год.59хв)
+    </p>
+    <label>Ваша дата</label>
+    <input type="datetime-local" id="date" />
+    <button onclick="handleCheckWeek()">Перевірити</button>
+
+    <p class="red" id="resultTask4"></p>
+    <p>
+      Задача 5). При заході на сайт вітати користувача або відображати
+      повідомлення про те, скільки хвилин залишилось до початку робочого дня
+      (початок о 8.00).
+    </p>
+    <p class="red" id="resultTask5"></p>
+    <p>Задача 6). Вивести скільки зараз годин у Лондоні, Парижі, Сіднеї.</p>
+    <p class="red" id="resultTask6"></p>
+    <p>
+      Задача 7). Дано список студентів (ім’я і дата народження: у формі тексту
+      (день.місяць.рік). Знайти найстаршого студента
+    </p>
+    <p class="red" id="resultTask7"></p>
+    <p>
+      Задача 8). Визначити скільки пройшло секунд після заходу на сайт перш ніж
+      користувач зробив рух мишкою.
+    </p>
+    <p class="red" id="resultTask8"></p>
+    <p>
+      Задача 9). Користувачка планувала оформила дектретну відпустку на 200 днів
+      (дата початку відпустки вводиться). Визначити чи відпустка вже триває і чи
+      не закінчилась.
+    </p>
+    <label>Введіть дату початку відпустки:</label>
+    <input type="date" id="leaveDate" />
+    <button onclick="checkLeaveFromInput()">Перевірити</button>
+    <p class="red" id="resultTask9"></p>
+    <p>
+      Задача 10 . Дано дата виробництва йогурта (вводимо рік, місяць, день) та
+      кількість днів придатності. Визначити чи є він придатним на даний момент.
+    </p>
+    <label>Дата виробництва йогурта:</label>
+    <input type="date" id="yogurtDate" />
+    <label>Кількість днів придатності:</label>
+    <input type="number" id="shelfLife" />
+    <button onclick="checkYogurt()">Перевірити</button>
+    <p class="red" id="resultTask10"></p>
+    <p>
+      Задача 11. Сформувати масив з 1000 елементів від 1 до 800. Порівняти час
+      сортування бульбашкою і вставкою. Генерація масиву з 1000 випадкових чисел
+      від 1 до 800
+    </p>
+    <p class="red" id="resultTask11"></p>
+    <script>
+      if (confirm("Почати тестування?")) {
+        //  Задача 1). Виводити на екран скільки хвилин користувач вже на сайті
+        const startTime = Date.now();
+        function updateTime() {
+          const now = Date.now();
+          const minutes = Math.floor((now - startTime) / 60000);
+          document.getElementById(
+            "resultTask1"
+          ).innerText = `1).Ви на сайті вже: ${minutes} хвилин`;
+        }
+        setInterval(updateTime, 10000);
+        updateTime();
+        //  Задача 2). Вводимо час початку процедури (процедура триває 30хв). Визначити,
+        // чи процедура ще триває.
+        function checkProcedure(hours, minutes) {
+          const now = new Date();
+          const start = new Date(
+            now.getFullYear(),
+            now.getMonth(),
+            now.getDate(),
+            hours,
+            minutes
+          );
+          const end = new Date(start.getTime() + 30 * 60000); // +30 хв
+          if (now < start) {
+            return "Процедура ще не почалась.";
+          } else if (now > end) {
+            return "Процедура завершилась.";
+          } else {
+            return "Процедура триває.";
+          }
+        }
+        function handleCheck() {
+          const timeInput = document.getElementById("times").value;
+          const [hours, minutes] = timeInput.split(":").map(Number);
+          const message = checkProcedure(hours, minutes);
+          document.getElementById("resultTask2").innerText = `2). ${message}`;
+        }
+        //  Задача 3). Визначити скільки залишилось до кінця
+        // робочого дня (до 17.00)
+        function timeUntilEndOfWorkday() {
+          const now = new Date();
+          const startHour = 9;
+          const endHour = 17;
+          const currentMinutes = now.getHours() * 60 + now.getMinutes();
+          const startMinutes = startHour * 60;
+          const endMinutes = endHour * 60;
+          let message = "";
+          if (currentMinutes < startMinutes) {
+            message = "Робочий день ще не почався.";
+          } else if (currentMinutes >= endMinutes) {
+            message = "Робочий день завершено.";
+          } else {
+            const minutesLeft = endMinutes - currentMinutes;
+            message = `До кінця робочого дня залишилось: ${minutesLeft} хв.`;
+          }
+          document.getElementById("resultTask3").innerText = `3). ${message}`;
+        }
+        timeUntilEndOfWorkday();
+        //  Задача 4). Створити функцію, яка дозволяє визначити, чи знаходиться вказана
+        // дата і час у межах поточного тижня (від понеділка 0 год, 0хв, до неділі
+        // 23год.59хв)
+        function isInCurrentWeek(inputDate) {
+          const now = new Date();
+          const dayOfWeek = now.getDay();
+          const monday = new Date(now);
+          monday.setDate(now.getDate() - ((dayOfWeek + 6) % 7));
+          monday.setHours(0, 0, 0, 0);
+          const sunday = new Date(monday);
+          sunday.setDate(monday.getDate() + 6);
+          sunday.setHours(23, 59, 59, 999);
+          return inputDate >= monday && inputDate <= sunday;
+        }
+        function handleCheckWeek() {
+          const input = document.getElementById("date").value;
+          if (!input) {
+            document.getElementById("resultTask4").innerText =
+              "Будь ласка, введіть дату і час.";
+            return;
+          }
+          const dateObj = new Date(input);
+          const res = isInCurrentWeek(dateObj);
+          document.getElementById(
+            "resultTask4"
+          ).innerText = `4)дата і час у межах поточного тижня (${res})`;
+        }
+        //  Задача 5). При заході на сайт вітати користувача або відображати повідомлення
+        // про те, скільки хвилин залишилось до початку робочого дня (початок о 8.00).
+        function greetOrCountdownToWork() {
+          const now = new Date();
+          const start = new Date();
+          start.setHours(8, 0, 0, 0);
+          const end = new Date();
+          end.setHours(17, 0, 0, 0);
+          const minutesLeft = Math.floor((start - now) / 60000);
+          let message = "";
+          if (now < start) {
+            message = `До початку робочого дня залишилось ${minutesLeft} хвилин.`;
+          } else if (now >= start && now < end) {
+            message = "Доброго дня!";
+          } else {
+            const tomorrow = new Date();
+            tomorrow.setDate(now.getDate() + 1);
+            tomorrow.setHours(8, 0, 0, 0);
+            const minutesLeft = Math.floor((tomorrow - now) / 60000);
+            message = `Робочий день завершено. До початку наступного робочого дня залишилось ${minutesLeft} хвилин.`;
+          }
+          document.getElementById("resultTask5").innerText = `5) ${message}`;
+        }
+        greetOrCountdownToWork();
+        //  Задача 6). Вивести скільки зараз годин у Лондоні, Парижі, Сіднеї.
+        function getWorldTimes() {
+          const now = new Date();
+          return {
+            Лондон: now.toLocaleTimeString("uk-UA", {
+              timeZone: "Europe/London",
+              hour: "2-digit",
+              minute: "2-digit",
+            }),
+            Париж: now.toLocaleTimeString("uk-UA", {
+              timeZone: "Europe/Paris",
+              hour: "2-digit",
+              minute: "2-digit",
+            }),
+            Сідней: now.toLocaleTimeString("uk-UA", {
+              timeZone: "Australia/Sydney",
+              hour: "2-digit",
+              minute: "2-digit",
+            }),
+          };
+        }
+        const times = getWorldTimes();
+        const output = `6) (Лондон: ${times.Лондон}), (Париж: ${times.Париж}), (Сідней: ${times.Сідней})`;
+        document.getElementById("resultTask6").innerText = output;
+        //  Задача 7). Дано список студентів (ім’я і дата народження: у формі тексту
+        // (день.місяць.рік). Знайти найстаршого студента
+        const students = [
+          { name: "Олена", birth: "12.03.2002" },
+          { name: "Іван", birth: "25.07.2001" },
+          { name: "Марія", birth: "05.11.2003" },
+          { name: "Андрій", birth: "30.01.2000" },
+          { name: "Софія", birth: "18.06.1999" },
+          { name: "Дмитро", birth: "02.12.2004" },
+          { name: "Катерина", birth: "09.09.2000" },
+          { name: "Богдан", birth: "15.05.1998" },
+        ];
+        function findOldestStudent(students) {
+          return students.reduce((oldest, current) => {
+            const [d1, m1, y1] = oldest.birth.split(".");
+            const [d2, m2, y2] = current.birth.split(".");
+            const date1 = new Date(`${y1}-${m1}-${d1}`);
+            const date2 = new Date(`${y2}-${m2}-${d2}`);
+            return date2 < date1 ? current : oldest;
+          });
+        }
+        const oldestStudent = findOldestStudent(students);
+        document.getElementById(
+          "resultTask7"
+        ).innerText = `Найстарший студент: ${oldestStudent.name}, дата народження: ${oldestStudent.birth}`;
+        //  Задача 8). Визначити скільки пройшло секунд після заходу на сайт перш ніж
+        // користувач зробив рух мишкою.
+        const entryTime = Date.now();
+        document.addEventListener(
+          "mousemove",
+          () => {
+            const moveTime = Date.now();
+            const seconds = Math.floor((moveTime - entryTime) / 1000);
+            document.getElementById(
+              "resultTask8"
+            ).innerText = `8). Ви рухнули мишкою через ${seconds} секунд після заходу.`;
+          },
+          { once: true }
+        );
+        //  Задача 9. Користувачка планувала оформила дектретну відпустку на 200 днів
+        // (дата початку відпустки вводиться). Визначити чи відпустка вже триває і чи
+        // не закінчилась.
+        function checkLeave(day, month, year) {
+          const startDate = new Date(year, month - 1, day);
+          const today = new Date();
+          const leaveDurationDays = 200;
+          const endDate = new Date(startDate);
+          endDate.setDate(startDate.getDate() + leaveDurationDays);
+          if (today < startDate) {
+            return "Відпустка ще не почалась.";
+          } else if (today > endDate) {
+            return "Відпустка вже завершилась.";
+          } else {
+            return "Відпустка триває.";
+          }
+        }
+        function checkLeaveFromInput() {
+          const input = document.getElementById("leaveDate").value;
+          if (!input) {
+            document.getElementById("resultTask9").innerText = "Введіть дату.";
+            return;
+          }
+          const date = new Date(input);
+          const day = date.getDate();
+          const month = date.getMonth() + 1;
+          const year = date.getFullYear();
+          const message = checkLeave(day, month, year);
+          document.getElementById("resultTask9").innerText = `9) ${message}`;
+        }
+        //  Задача 10 . Дано дата виробництва йогурта (вводимо рік, місяць, день) та
+        // кількість днів придатності. Визначити чи є він придатним на даний момент.
+        function checkYogurt() {
+          const dateInput = document.getElementById("yogurtDate").value;
+          const shelfLife = parseInt(
+            document.getElementById("shelfLife").value
+          );
+          if (!dateInput || isNaN(shelfLife)) {
+            document.getElementById("resultTask10").innerText =
+              "Введіть дату та кількість днів.";
+            return;
+          }
+          const productionDate = new Date(dateInput);
+          const expirationDate = new Date(productionDate);
+          expirationDate.setDate(productionDate.getDate() + shelfLife);
+          const today = new Date();
+          let message = "";
+          if (today < productionDate) {
+            message = "Йогурт ще не виготовлений.";
+          } else if (today > expirationDate) {
+            message = "Йогурт вже зіпсований.";
+          } else {
+            message = "Йогурт ще придатний до споживання.";
+          }
+          document.getElementById("resultTask10").innerText = `10) ${message}`;
+        }
+        //  Задача 11. Сформувати масив з 1000 елементів від 1 до 800. Порівняти час
+        // сортування бульбашкою і вставкою.
+        // Генерація масиву з 1000 випадкових чисел від 1 до 800
+        function generateArray(size, maxValue) {
+          const arr = [];
+          for (let i = 0; i < size; i++) {
+            arr.push(Math.floor(Math.random() * maxValue) + 1);
+          }
+          return arr;
+        }
+        function bubbleSort(arr) {
+          let change;
+          const a = [...arr];
+          let endIndex = a.length;
+          do {
+            change = false;
+            for (let i = 1; i < endIndex; i++) {
+              if (a[i - 1] > a[i]) {
+                const tmp = a[i - 1];
+                a[i - 1] = a[i];
+                a[i] = tmp;
+                change = true;
+              }
+            }
+            endIndex--;
+          } while (change);
+          return a;
+        }
+        function insertionSort(arr) {
+          const a = [...arr];
+          for (let i = 1; i < a.length; i++) {
+            let key = a[i];
+            let j = i - 1;
+            while (j >= 0 && a[j] > key) {
+              a[j + 1] = a[j];
+              j--;
+            }
+            a[j + 1] = key;
+          }
+          return a;
+        }
+        const originalArray = generateArray(1000, 800);
+        const startBubble = Date.now();
+        bubbleSort(originalArray);
+        const endBubble = Date.now();
+        const bubbleTime = endBubble - startBubble;
+        const startInsertion = Date.now();
+        insertionSort(originalArray);
+        const endInsertion = Date.now();
+        const insertionTime = endInsertion - startInsertion;
+        const dash = "\u2014";
+        document.getElementById(
+          "resultTask11"
+        ).innerText = `11) Час сортування бульбашкою: ${bubbleTime.toFixed(
+          2
+        )} мс ${dash} Час сортування вставкою: ${insertionTime.toFixed(2)} мс`;
+      }
+    </script>
+  </body>
+</html>
